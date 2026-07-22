@@ -1,4 +1,4 @@
-name: deploy
+name: cicd
 on:
   pull_request:
     types: [opened, synchronize, reopened, closed]
@@ -7,6 +7,7 @@ defaults:
     working-directory: launchpad
 jobs:
   test:
+    if: github.event.pull_request.merged == false   # tambah
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -19,6 +20,7 @@ jobs:
           SHIPIT_TOKEN: ${{ secrets.SHIPIT_TOKEN }}
   deploy:
     needs: test
+    if: always() && github.event.pull_request.merged == true   # tambah
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
