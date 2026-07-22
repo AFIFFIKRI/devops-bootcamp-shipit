@@ -18,7 +18,11 @@ function ctx() {
     if (!AC) return null;
     ac = new AC();
     master = ac.createGain();
+<<<<<<< HEAD
     master.gain.value = 0.9;
+=======
+    master.gain.value = 0.5;
+>>>>>>> origin/main
     master.connect(ac.destination);
   }
   if (ac.state === 'suspended') ac.resume();

@@ -1,6 +1,12 @@
 {
+<<<<<<< HEAD
   "shipName": "Cap kelapa laut",
   "color": "yellow",
   "shipModel": "fighter",
+=======
+  "shipName": "Cap Kelapa Laut",
+  "color": "yellow",
+  "shipModel": "scout",
+>>>>>>> origin/main
   "emblem": "comet"
 }

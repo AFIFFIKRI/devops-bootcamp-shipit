@@ -8,7 +8,11 @@ const prompts = (n) => Array.from({ length: n }, (_, i) => `cmd${i + 1}`);
 test('join is idempotent and starts at the line', () => {
   const r = new Race({ total: 3 });
   const a = r.join('octocat');
+<<<<<<< HEAD
   assert.deepEqual(a, { completed: 0, finishedAt: null, frac: 0, wpm: 0 });
+=======
+  assert.deepEqual(a, { completed: 0, finishedAt: null, frac: 0 });
+>>>>>>> origin/main
   r.join('octocat');
   assert.equal(r.snapshot().ships.length, 1);
 });
@@ -133,6 +137,7 @@ test('start and reset zero frac', () => {
   r.start(prompts(3));
   assert.equal(r.snapshot().ships[0].frac, 0);
 });
+<<<<<<< HEAD
 
 test('report stores a clamped, rounded integer wpm', () => {
   const r = new Race({ total: 3 });
@@ -182,3 +187,5 @@ test('report clamps wpm to a sane ceiling', () => {
   r.report('octocat', 0, 0.5, 1e15);
   assert.equal(r.snapshot().ships[0].wpm, 999);
 });
+=======
+>>>>>>> origin/main

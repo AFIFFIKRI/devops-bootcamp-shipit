@@ -115,7 +115,11 @@ export function createServer({ port = 3000, token = null, operatorKey = null, pu
         race.join(m.callsign);
         raceDirty = true;
       } else if (m.t === 'progress' && ws.callsign && Number.isInteger(m.completed)) {
+<<<<<<< HEAD
         race.report(ws.callsign, m.completed, m.frac, m.wpm);
+=======
+        race.report(ws.callsign, m.completed, m.frac);
+>>>>>>> origin/main
         raceDirty = true;
       }
     });

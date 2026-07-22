@@ -98,6 +98,7 @@ function fracSender(ws) {
       timer = null;
       if (ws.readyState === WebSocket.OPEN && phase === 'running') {
         ws.send(JSON.stringify({ t: 'progress', completed, frac: latest, wpm: myWpm() ?? 0 }));
+        ws.send(JSON.stringify({ t: 'progress', completed, frac: latest }));
       }
     }, 100);
   };
@@ -123,6 +124,7 @@ function connect() {
       if (m.phase === 'running' && prevPhase !== 'running') { sfx.go(); startWpmClock(); }
       if (m.phase !== 'running') stopWpmClock();
       if (m.phase === 'idle') { startAt = null; finalWpm = null; } // reset: chip blanks until next go
+      if (m.phase === 'running' && prevPhase !== 'running') sfx.go();
       prevPhase = m.phase;
       track.update({ phase: m.phase, total: m.total, ships: m.ships || [] });
       render();
@@ -163,6 +165,9 @@ function connect() {
       ws.send(JSON.stringify({ t: 'progress', completed, wpm: myWpm() ?? 0 }));
       track.boost(callsign);
       if (completed >= prompts.length) { finalWpm = myWpm() ?? 0; stopWpmClock(); sfx.finish(); } else sfx.boost();
+      ws.send(JSON.stringify({ t: 'progress', completed }));
+      track.boost(callsign);
+      if (completed >= prompts.length) sfx.finish(); else sfx.boost();
       render();
     } else if (phase === 'running') {
       sfx.error();
